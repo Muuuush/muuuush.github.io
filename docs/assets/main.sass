@@ -1,0 +1,182 @@
+---
+---
+// Main site styles
+@import "_colorscheme"
+
+// Semantic aliases
+$bg: $_bg0
+$bg-elevated: $_bg1
+$bg-hover: $_bg2
+$border: $_bg2
+$text: $_fg1
+$text-strong: $_fg0
+$text-muted: $_fg3
+$link: $_blue
+$link-hover: $_orange
+
+*,
+*::before,
+*::after
+  box-sizing: border-box
+
+html
+  font-size: 100%
+  -webkit-text-size-adjust: 100%
+
+body
+  margin: 0
+  min-height: 100vh
+  background-color: $bg
+  background-image: radial-gradient(circle at 50% 0, $_bg0_soft, $bg 60%)
+  background-repeat: no-repeat
+  background-attachment: fixed
+  color: $text
+  font-family: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif
+  font-size: 1.0625rem
+  line-height: 1.75
+  text-rendering: optimizeLegibility
+  -webkit-font-smoothing: antialiased
+  overflow-wrap: break-word
+
+::selection
+  background-color: $_bg3
+  color: $_fg0
+
+.page-content
+  width: calc(100% - 2.5rem)
+  max-width: 46rem
+  margin: 0 auto
+  padding: 5rem 0 6rem
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6
+  margin: 2.5rem 0 1rem
+  color: $text-strong
+  font-weight: 700
+  line-height: 1.25
+  letter-spacing: -0.02em
+
+h1
+  margin-top: 0
+  color: $_orange
+  font-size: 3rem
+
+h2
+  padding-bottom: 0.4rem
+  border-bottom: 1px solid $border
+  font-size: 1.75rem
+
+h3
+  font-size: 1.35rem
+
+h4
+  font-size: 1.15rem
+
+p
+  margin: 0 0 1.25rem
+
+a
+  color: $link
+  text-decoration: none
+  border-bottom: 1px solid transparent
+  transition: color 0.15s ease, border-color 0.15s ease
+
+  &:hover,
+  &:focus
+    color: $link-hover
+    border-bottom-color: currentColor
+
+  &:focus-visible
+    outline: 2px solid $link
+    outline-offset: 3px
+
+ul,
+ol
+  margin: 0 0 1.25rem
+  padding-left: 1.5rem
+
+li
+  margin-bottom: 0.35rem
+
+li::marker
+  color: $_yellow
+
+code,
+kbd,
+pre
+  font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace
+
+code
+  padding: 0.15em 0.4em
+  border: 1px solid $border
+  border-radius: 4px
+  background-color: $bg-elevated
+  color: $_yellow
+  font-size: 0.9em
+
+pre
+  margin: 0 0 1.5rem
+  padding: 1rem 1.25rem
+  overflow-x: auto
+  border: 1px solid $border
+  border-radius: 6px
+  background-color: $bg-elevated
+  line-height: 1.6
+
+  code
+    padding: 0
+    border: 0
+    background: none
+    color: inherit
+    font-size: 0.9rem
+
+blockquote
+  margin: 0 0 1.5rem
+  padding: 0.25rem 0 0.25rem 1.25rem
+  border-left: 3px solid $_orange
+  color: $text-muted
+
+  p:last-child
+    margin-bottom: 0
+
+hr
+  margin: 3rem 0
+  border: 0
+  border-top: 1px solid $border
+
+img
+  max-width: 100%
+  height: auto
+  border-radius: 6px
+
+table
+  display: block
+  width: 100%
+  margin: 0 0 1.5rem
+  overflow-x: auto
+  border-collapse: collapse
+
+th,
+td
+  padding: 0.5rem 0.75rem
+  border: 1px solid $border
+  text-align: left
+
+th
+  background-color: $bg-elevated
+  color: $text-strong
+
+@media (max-width: 640px)
+  .page-content
+    width: calc(100% - 2rem)
+    padding: 3rem 0 4rem
+
+  h1
+    font-size: 2.25rem
+
+  h2
+    font-size: 1.5rem

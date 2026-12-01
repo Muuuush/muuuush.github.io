@@ -9,3 +9,7 @@ timezone: Asia/Shanghai
 # Markdown and URLs
 markdown: kramdown
 permalink: /:categories/:title/
+
+# Sass tweaks
+sass:
+  sass_dir: assets
