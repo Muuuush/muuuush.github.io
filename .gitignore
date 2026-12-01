@@ -7,15 +7,5 @@ _site/
 # ---------- Ruby / Bundler ----------
 .bundle/
 vendor/
-*.gem
-
-node_modules/
-
-*.log
-
-.DS_Store
-Thumbs.db
-.idea/
-.vscode/
-*.swp
-*~
+Gemfile.lock
+.ruby-lsp/

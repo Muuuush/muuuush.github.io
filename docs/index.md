@@ -1,16 +1,9 @@
 ---
-layout: default
-title: Home
+layout: home
 ---
 
 # Muush
 
-个人主页建设中。
+Muush 的个人主页。
 
-## 文章
-
-啥也没有。
-
-{% for post in site.posts %}
-- [{{ post.title }}]({{ post.url | relative_url }}) — {{ post.date | date: "%Y-%m-%d" }}
-{% endfor %}
+完全不知道写什么呢👀。
