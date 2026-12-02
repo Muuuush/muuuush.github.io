@@ -86,24 +86,28 @@ body
   margin: 0 auto
   padding: 1.5rem 0
 
-.site-footer-left
-  display: flex
-  flex-wrap: wrap
-  align-items: center
-  gap: 1rem
-
-.site-footer-title
-  color: $text-muted
-  font-size: 0.9rem
-
 .site-footer-links
   display: flex
   align-items: center
   gap: 0.75rem
 
-.site-footer-copyright
-  margin: 0
+.site-footer-meta
+  display: flex
+  flex-wrap: wrap
+  align-items: center
+  gap: 0.5rem
   color: $text-muted
+
+.site-footer-title
+  font-size: 0.9rem
+  color: $text-muted
+
+  &:hover,
+  &:focus
+    color: $link-hover
+    border-bottom-color: transparent
+
+.site-footer-copyright
   font-size: 0.875rem
 
 .social-link
