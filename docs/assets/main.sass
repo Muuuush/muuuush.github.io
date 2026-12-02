@@ -26,6 +26,8 @@ html
 body
   margin: 0
   min-height: 100vh
+  display: flex
+  flex-direction: column
   background-color: $bg
   background-image: radial-gradient(circle at 50% 0, $_bg0_soft, $bg 60%)
   background-repeat: no-repeat
@@ -42,7 +44,149 @@ body
   background-color: $_bg3
   color: $_fg0
 
+.site-header
+  border-bottom: 1px solid $border
+
+.site-header-inner
+  display: flex
+  align-items: center
+  justify-content: space-between
+  width: calc(100% - 2.5rem)
+  max-width: 46rem
+  margin: 0 auto
+  padding: 1.25rem 0
+
+.site-title
+  color: $text-strong
+  font-size: 1.125rem
+  font-weight: 700
+  letter-spacing: -0.01em
+
+  &:hover,
+  &:focus
+    border-bottom-color: transparent
+
+.site-nav
+  display: flex
+  align-items: center
+  gap: 1.5rem
+  font-size: 0.95rem
+
+.site-footer
+  border-top: 1px solid $border
+
+.site-footer-inner
+  display: flex
+  flex-wrap: wrap
+  align-items: center
+  justify-content: space-between
+  gap: 1rem
+  width: calc(100% - 2.5rem)
+  max-width: 46rem
+  margin: 0 auto
+  padding: 1.5rem 0
+
+.site-footer-left
+  display: flex
+  flex-wrap: wrap
+  align-items: center
+  gap: 1rem
+
+.site-footer-title
+  color: $text-muted
+  font-size: 0.9rem
+
+.site-footer-links
+  display: flex
+  align-items: center
+  gap: 0.75rem
+
+.site-footer-copyright
+  margin: 0
+  color: $text-muted
+  font-size: 0.875rem
+
+.social-link
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  width: 2.5rem
+  height: 2.5rem
+  border: 1px solid $border
+  border-radius: 50%
+  background-color: $bg-elevated
+  color: $text-muted
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease
+
+  &:hover,
+  &:focus
+    color: $text-strong
+    border-color: $_bg3
+    background-color: $bg-hover
+
+  &::before
+    content: ""
+    width: 1.125rem
+    height: 1.125rem
+    background-color: currentColor
+    -webkit-mask-position: center
+    -webkit-mask-size: contain
+    -webkit-mask-repeat: no-repeat
+    mask-position: center
+    mask-size: contain
+    mask-repeat: no-repeat
+
+.social-link--github::before
+  -webkit-mask-image: url("https://api.iconify.design/simple-icons/github.svg")
+  mask-image: url("https://api.iconify.design/simple-icons/github.svg")
+
+.social-link--bilibili::before
+  -webkit-mask-image: url("https://api.iconify.design/simple-icons/bilibili.svg")
+  mask-image: url("https://api.iconify.design/simple-icons/bilibili.svg")
+
+.post-list
+  margin: 2rem 0 0
+  padding: 0
+  list-style: none
+
+.post-list-item
+  margin: 0
+  padding: 1.25rem 0
+
+.post-list-item + .post-list-item
+  border-top: 1px solid $border
+
+.post-list-header
+  display: flex
+  align-items: baseline
+  justify-content: space-between
+  gap: 1.5rem
+
+.post-list-title
+  color: $text-strong
+  font-size: 1.25rem
+  font-weight: 600
+  line-height: 1.4
+
+  &:hover,
+  &:focus
+    color: $link-hover
+    border-bottom-color: transparent
+
+.post-list-abstract
+  margin: 0.4rem 0 0
+  color: $text-muted
+  font-size: 0.95rem
+  line-height: 1.6
+
+.post-list-date
+  flex-shrink: 0
+  color: $text-muted
+  font-size: 0.875rem
+  font-variant-numeric: tabular-nums
+
 .page-content
+  flex: 1 0 auto
   width: calc(100% - 2.5rem)
   max-width: 46rem
   margin: 0 auto
@@ -171,6 +315,14 @@ th
   color: $text-strong
 
 @media (max-width: 640px)
+  .site-header-inner,
+  .site-footer-inner
+    width: calc(100% - 2rem)
+
+  .site-footer-inner
+    flex-direction: column
+    align-items: flex-start
+
   .page-content
     width: calc(100% - 2rem)
     padding: 3rem 0 4rem

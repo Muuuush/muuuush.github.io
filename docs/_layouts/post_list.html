@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'zh-CN' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Page title falls back to the site title -->
+  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <link rel="stylesheet" href="{{ '/assets/main.css' | relative_url }}">
+</head>
+<body>
+  {% include header.html %}
+  <main class="page-content">
+    {% if site.posts.size > 0 %}
+      <ul class="post-list">
+        {% for post in site.posts %}
+          <li class="post-list-item">
+            <div class="post-list-header">
+              <a class="post-list-title" href="{{ post.url | relative_url }}">{{ post.title | default: post.slug }}</a>
+              <time class="post-list-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+            </div>
+            {% assign abstract = post.abstract | default: post.excerpt %}
+            {% if abstract %}
+              <p class="post-list-abstract">{{ abstract | strip_html | normalize_whitespace | truncate: 160 }}</p>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>暂无文章。</p>
+    {% endif %}
+    {{ content }}
+  </main>
+  {% include footer.html %}
+</body>
+</html>
